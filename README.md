@@ -22,7 +22,7 @@ references/                 one file per area (loaded on demand)
   instructions-context.md   tools-permissions.md   memory-state.md
   hooks-guardrails.md       subagents-routing.md
   verification-evals.md     failure-diagnosis.md
-templates/                  CLAUDE.md.skeleton, hook-example.json, eval-checklist.md
+templates/                  CLAUDE.md.skeleton, hook-example.json, src-only-hook.js, eval-checklist.md
 tests/scenarios.md          scenarios used to test the skill, with results
 ```
 
