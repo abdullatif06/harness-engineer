@@ -1,0 +1,28 @@
+# <Project name>
+
+<!-- Keep this file under ~200 lines. Delete any section that doesn't earn its place.
+     Write only what the agent can't learn by reading the code. Give the reason for each rule. -->
+
+## What this is
+<!-- One or two sentences: the purpose and who uses it. -->
+
+## Commands
+<!-- The exact commands, and any trap. Example:
+- Test: `make test`. Don't call pytest directly; the Makefile sets required env vars.
+- Lint: `npm run lint`
+- Run locally: ... -->
+
+## Conventions that aren't obvious
+<!-- Things that look wrong but are intentional, naming rules, patterns to follow.
+     Example: "Files in `generated/` are overwritten by the build. Never edit them." -->
+
+## Do not
+<!-- Short list of real mistakes made before, each with the reason.
+     If a "do not" must NEVER be broken, enforce it with a hook or permission rule too. -->
+
+## Done means
+<!-- The checks that must pass before the agent says it's finished.
+     Example: "Tests pass, lint is clean, and the changed behavior has a test." -->
+
+## Where things live
+<!-- Only the non-obvious: external docs, dashboards, the owner of a subsystem. -->
