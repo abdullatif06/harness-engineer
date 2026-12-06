@@ -24,7 +24,8 @@ Rules live under `permissions` in a settings file: `allow`, `ask`, `deny`.
 ```
 
 - A trailing ` *` (with the space) matches the command with any arguments, and the bare command too.
-- File rules use gitignore-style paths. `//path` is absolute; `/path` is relative to the project root for project settings; `./path` is relative to the current directory. So `Edit(/src/**)` means the project's `src`.
+- File rules use gitignore-style paths. `//path` is absolute; `/path` is relative to the settings source (the primary working directory, for project settings); `./path` is relative to the current directory. So `Edit(/src/**)` means the project's `src`.
+- `Read(./.env)` is relative to the current directory, so it can miss after a `cd`. `Read(/.env)` or `Read(**/.env*)` is steadier.
 - Settings files merge, with this precedence: managed, then command line, then `.claude/settings.local.json`, then `.claude/settings.json`, then `~/.claude/settings.json`. List entries such as `allow` combine across files.
 
 Permission rules say *what* is allowed. They don't inspect *content*. For checks like "only edit under `src/`" with custom logic, use a [hook](hooks-guardrails.md).

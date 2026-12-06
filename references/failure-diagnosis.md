@@ -29,6 +29,14 @@ If the same failure appears a second time:
 - Ask what the agent saw at that turn.
 - After two failed attempts on the same check, stop and write down what you know and what you've ruled out. A fresh look or a second opinion is cheaper than a third guess.
 
+## Worked example
+
+**Symptom:** "The agent keeps using `pytest` instead of `make test`."
+**Layer check:** was the information there? The transcript shows `make test` only in a note on line 140 of a long CLAUDE.md, so the layer is instructions (buried).
+**Prediction:** if it is buried, moving it to a short Commands section will fix it.
+**Change (one edit):** move the line to the top, with the reason.
+**Verify:** new session, "run the tests", check the command. Re-run one task that used to pass. Add the case to the regression set.
+
 ## Common symptoms: first thing to check
 
 | Symptom | Check first |

@@ -40,7 +40,7 @@ Use the [eval checklist](../templates/eval-checklist.md) as a template.
 
 **Change under test:** adding a "run `make test` before finishing" line to CLAUDE.md.
 **Task set:** 6 tasks that each need a code change; pass condition: `make test` appears in the transcript before the final message, and tests pass.
-**Result before:** 2/6 ran the tests. **After:** 6/6 ran them, 5/6 passed. The 6th failure was a real bug in the task, so the change is kept. The task that failed is recorded as a new regression case.
+**Illustrative result.** **Before:** 2/6 ran the tests. **After:** 6/6 ran them, 5/6 passed. The 6th failure was a real bug in the task, so the change is kept. The task that failed is recorded as a new regression case.
 
 ## Symptom -> cause -> fix
 

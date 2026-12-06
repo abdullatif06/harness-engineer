@@ -8,7 +8,7 @@ A separate agent with its own context window. It does a task and returns a summa
 
 In Claude Code, a custom subagent is a markdown file with YAML frontmatter in `.claude/agents/` (project) or `~/.claude/agents/` (user). `name` and `description` are required. `tools` limits what it can use (it inherits all tools if omitted). `model` picks a cheaper or stronger model.
 
-**What it starts with:** its own system prompt, your task message, and the CLAUDE.md hierarchy. **What it does not have:** your conversation, files you already read, or auto memory. Everything else it needs must be in the brief.
+**What it starts with:** its own system prompt, your task message, and the CLAUDE.md hierarchy (for custom subagents; some built-in agents skip it). **What it does not have:** your conversation, files you already read, or auto memory. Everything else it needs must be in the brief.
 
 ## Principles
 

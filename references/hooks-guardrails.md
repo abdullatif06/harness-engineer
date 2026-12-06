@@ -30,11 +30,19 @@ Hooks are configured in a settings file (`.claude/settings.json` for the team, `
 Shape: event name, then a list of entries, each with a `matcher` (which tools it applies to) and a list of handlers. Each handler needs `type` and, for a command hook, `command`.
 
 - **Input:** the hook receives a JSON object on stdin. Common fields include `session_id`, `cwd`, `hook_event_name`. For `PreToolUse` it also has `tool_name` and `tool_input`. For Edit and Write, `tool_input.file_path` is an absolute path.
-- **Exit codes:** `0` means success. `2` means **block**: for `PreToolUse` the tool call is stopped and stderr is fed back to the agent as the reason. Any other non-zero code is a non-blocking error: the call proceeds. To enforce something, exit `2`.
-- **Fail closed.** If your script crashes with an ordinary error code, the action goes through. Catch errors and exit `2` yourself, as the example does.
+- **Exit codes:** `0` means success. `2` means **block**: for `PreToolUse` the tool call is stopped and stderr is fed back to the agent as the reason. By default, any other non-zero code is a non-blocking error: the call proceeds. To enforce something, exit `2`.
+- **Fail closed where you can.** If your script crashes with an ordinary error code, the action goes through. Catch errors and exit `2` yourself, as the example does. Two cases still fail open: a missing interpreter (for example `node` not on PATH) and a hook timeout. Test both.
+- **Use the project root, not `cwd`.** `cwd` changes if the agent runs `cd`. Resolve paths against `$CLAUDE_PROJECT_DIR`. On Windows, file paths can arrive with backslashes: compare them with `path.resolve`, not string matching.
 - **Events** include `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Stop`, `SubagentStop`, `PreCompact` and others. The full list changes between versions: read the current hooks documentation before relying on one.
 
-A complete, tested example lives in [templates/hook-example.json](../templates/hook-example.json) and [templates/src-only-hook.js](../templates/src-only-hook.js). It blocks any Edit or Write outside `src/`, and was run in a real session: a write to the project root was refused and the agent reported the block; a write to `src/` succeeded.
+A complete, tested example lives in [templates/hook-example.json](../templates/hook-example.json) and [templates/src-only-hook.js](../templates/src-only-hook.js). To use it, copy the script to `.claude/hooks/src-only.js` and merge the JSON into your settings file. It blocks any Edit or Write outside `src/`, and was run in a real session: a write to the project root was refused and the agent reported the block; a write to `src/` succeeded.
+
+## Worked example
+
+**Symptom:** the agent edits `config.yml` although CLAUDE.md says to touch only `src/`.
+**Layer:** missing enforcement (a written rule was ignored).
+**Change (one edit):** install the example hook above.
+**Verify:** in a scratch project, ask the agent to create a file in the project root. Expect a block message and no file. Then ask for one under `src/` and expect success.
 
 ## Choosing the mechanism
 
@@ -50,7 +58,7 @@ A complete, tested example lives in [templates/hook-example.json](../templates/h
 
 1. **Unit test the script** by piping sample JSON to it and checking the exit code, for an allowed input, a blocked input, a path-escape trick like `src/../x`, and malformed input.
 2. **Run it live.** Start a real session in a scratch project and ask the agent to do the forbidden thing. Confirm it is blocked and that the agent's reply mentions why.
-3. **Check what it doesn't cover.** The example guards Edit and Write. It does not stop a shell command from writing a file. List the gaps and decide if each matters.
+3. **Check what it doesn't cover.** The matcher `Edit|Write` is an exact list of tool names. The example does not guard `NotebookEdit` (the script already reads `notebook_path`, so you can add it to the matcher) and does not stop a shell command from writing a file. List the gaps and decide if each matters.
 
 ## Symptom -> cause -> fix
 
@@ -58,7 +66,7 @@ A complete, tested example lives in [templates/hook-example.json](../templates/h
 |---|---|---|
 | Hook never runs | Wrong settings file or location, or the matcher doesn't match the tool name | Check the file path and matcher; test with a matcher of `*` |
 | Hook runs but action still happens | Script exits with a non-2 error code or crashes | Exit `2` explicitly, and catch exceptions |
-| Hook blocks everything | Path logic compares relative to the wrong directory | Resolve paths against `cwd` before comparing |
+| Hook blocks everything, or guards the wrong folder | Path logic compares against the wrong base | Resolve paths against `$CLAUDE_PROJECT_DIR` before comparing |
 | Agent keeps retrying a blocked action | The block message gives no direction | Say what is allowed: "Only under `src/`" |
 | Agent works around the block via the shell | Hook only covers Edit and Write | Add a Bash rule or hook, or deny the shell route |
 

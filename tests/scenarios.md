@@ -18,4 +18,4 @@ Method: copy the skill into a scratch project's `.claude/skills/`, run each prom
 The example hook was run in a real session on Windows: a Write to the project root was blocked and the agent reported the block; a Write to `src/` succeeded. Script unit tests: allowed path exit 0; outside path exit 2; `src/../x` exit 2; malformed input exit 2.
 
 ## Limits
-One model (Sonnet), one run per scenario. Triggering can vary run to run; rerun after any description change.
+One model (Sonnet), one run per scenario. Scenario C was not re-run after the description change. Triggering can vary run to run; rerun after any description change.

@@ -33,7 +33,7 @@ After (one change, near the top, with the reason):
 | Ignores a rule sometimes | Rule is buried or competes with many others | Move it up, cut neighbors, and if it must never break, add a hook |
 | Ignores a rule always | Rule is vague or contradicts another | Make it concrete and search for the contradiction |
 | Follows rules at first, drifts late in a long session | Early context pushed out or diluted | Shorten the session, split work, restate key rules in the task |
-| Behaves differently in subfolders | A nested CLAUDE.md loaded and conflicts | List loaded files with `/context` and reconcile |
+| Behaves differently in subfolders | A nested CLAUDE.md loaded and conflicts | Check which nested files loaded (they load on demand, so look for a `Loaded` line or log with an `InstructionsLoaded` hook) and reconcile |
 | Instructions never take effect | File in the wrong location, or not loaded | Check the path and confirm it appears in the loaded memory files |
 | Too many tokens at session start | Oversized instruction files or imports | Trim; move rarely-needed procedures into skills |
 
