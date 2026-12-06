@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:640px;background:#0e1116;font-family:"Segoe UI",system-ui,sans-serif;color:#e8ecf1;overflow:hidden;position:relative}
+.glow{position:absolute;border-radius:50%;filter:blur(110px)}
+.g1{width:520px;height:520px;background:#1f6f6a;opacity:.45;right:-120px;top:-160px}
+.g2{width:440px;height:440px;background:#8a4b14;opacity:.35;left:-160px;bottom:-200px}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:40px 40px}
+.wrap{position:absolute;inset:0;padding:56px 64px;display:flex;gap:40px}
+.left{width:560px;display:flex;flex-direction:column;justify-content:center}
+.term{font-family:Consolas,"Cascadia Mono",monospace;color:#5fd1c4;font-size:22px;margin-bottom:18px;letter-spacing:.5px}
+.term b{color:#f2b14d;font-weight:400}
+h1{font-size:74px;line-height:1;font-weight:800;letter-spacing:-2px}
+h1 span{background:linear-gradient(90deg,#5fd1c4,#f2b14d);-webkit-background-clip:text;color:transparent}
+.sub{margin-top:22px;font-size:27px;line-height:1.35;color:#aab4c0;font-weight:400}
+.tags{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
+.tag{font-family:Consolas,monospace;font-size:17px;padding:7px 13px;border:1px solid #2c3644;border-radius:8px;color:#9fb0c3;background:#141a22}
+.right{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.card{background:#121821cc;border:1px solid #28323f;border-radius:18px;padding:22px 24px;backdrop-filter:blur(4px)}
+.lab{font-family:Consolas,monospace;font-size:15px;letter-spacing:2px;color:#6f7f93;margin-bottom:14px}
+.loop{display:flex;align-items:center;justify-content:space-between}
+.n{width:112px;text-align:center}
+.dot{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:#0e1116}
+.n small{font-size:16px;color:#c3ccd6}
+.ar{color:#3d4b5c;font-size:26px;margin-top:-26px}
+.back{margin-top:14px;font-family:Consolas,monospace;font-size:15px;color:#6f7f93;text-align:center}
+.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.l{padding:10px 8px;border-radius:10px;font-size:16px;text-align:center;border:1px solid #2c3644;background:#171e28;color:#cdd6e0}
+.l i{display:block;font-style:normal;font-family:Consolas,monospace;font-size:12px;color:#6f7f93;margin-bottom:3px}
+</style></head><body>
+<div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div>
+<div class="wrap">
+ <div class="left">
+  <div class="term">$ <b>skill</b> install harness-engineer</div>
+  <h1>harness<span>-engineer</span></h1>
+  <div class="sub">A skill for the scaffolding around an agent. Fix the harness, not the model.</div>
+  <div class="tags"><div class="tag">for Claude Code</div><div class="tag">hooks</div><div class="tag">memory</div><div class="tag">evals</div></div>
+ </div>
+ <div class="right">
+  <div class="card"><div class="lab">THE CORE LOOP</div>
+   <div class="loop">
+    <div class="n"><div class="dot" style="background:#5fd1c4">1</div><small>Diagnose</small></div><div class="ar">→</div>
+    <div class="n"><div class="dot" style="background:#f2b14d">2</div><small>Change one thing</small></div><div class="ar">→</div>
+    <div class="n"><div class="dot" style="background:#8fb8ff">3</div><small>Verify, real run</small></div><div class="ar">→</div>
+    <div class="n"><div class="dot" style="background:#e58fb0">4</div><small>Keep or revert</small></div>
+   </div><div class="back">↺ repeat until the failure is gone</div></div>
+  <div class="card"><div class="lab">SEVEN LAYERS IT COVERS</div>
+   <div class="layers">
+    <div class="l"><i>01</i>Instructions</div><div class="l"><i>02</i>Tools</div><div class="l"><i>03</i>Memory</div><div class="l"><i>04</i>Hooks</div>
+    <div class="l"><i>05</i>Subagents</div><div class="l"><i>06</i>Evals</div><div class="l"><i>07</i>Diagnosis</div><div class="l" style="border-color:#5fd1c4;color:#5fd1c4"><i>+</i>Templates</div>
+   </div></div>
+ </div>
+</div></body></html>

@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/social-preview.png" alt="harness-engineer: a Claude skill for the scaffolding around an agent" width="720"></p>
+
 # harness-engineer
 
 A Claude skill for building, tuning and debugging the **harness**: everything around the model that decides how an agent behaves. That means instructions (CLAUDE.md, system prompts), tools and permissions, memory, hooks, subagents and evals.
