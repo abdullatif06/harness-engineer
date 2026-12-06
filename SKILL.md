@@ -1,6 +1,6 @@
 ---
 name: harness-engineer
-description: Use when building, tuning or debugging the scaffolding around an agent — CLAUDE.md or system prompts, tools and permissions, memory, hooks, subagents, evals — or when an agent repeats mistakes, forgets context, ignores instructions, over-spends tokens or behaves differently from run to run.
+description: Use when building, tuning or debugging the scaffolding around an agent: CLAUDE.md or system prompts, tools and permissions, guardrails that restrict what an agent can do, hooks, memory, subagents, evals. Also use when an agent repeats mistakes, forgets context, ignores instructions, edits things it should not, over-spends tokens or behaves differently from run to run.
 ---
 
 # Harness Engineer
@@ -26,7 +26,7 @@ Never skip a step. Never change two things at once.
 
 ## Where to look: routing table
 
-Open only the file that matches the problem.
+Before you advise, open the one file that matches the problem and follow it. Open only that file, not all of them.
 
 | The problem is about... | Open |
 |---|---|
